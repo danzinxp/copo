@@ -2,73 +2,20 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <title>Hexágono Gangorra - Movimento Lento</title>
-    <style>
-        body {
-            background-color: black;
-            margin: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            overflow: hidden;
-        }
-
-        /* Barra de equilíbrio */
-        .linha {
-            width: 500px;
-            height: 10px;
-            background-color: white;
-            position: relative;
-            /* Aumentado para 3s para um balanço mais lento */
-            animation: balancarLento 3s ease-in-out infinite alternate;
-        }
-
-        /* O Hexágono */
-        .hexagono {
-            width: 70px;
-            height: 60.62px;
-            background-color: white;
-            clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
-            
-            position: absolute;
-            bottom: 10px; 
-            left: 0;
-
-            /* Sincronizado com a barra em 3s */
-            animation: rolarLento 3s ease-in-out infinite alternate;
-            transform-origin: center center;
-        }
-
-        /* BARRA: Inclina para cima onde o hexágono está */
-        @keyframes balancarLento {
-            from {
-                transform: rotate(12deg); /* Esquerda para cima */
-            }
-            to {
-                transform: rotate(-12deg); /* Direita para cima */
-            }
-        }
-
-        /* HEXÁGONO: Rola devagar compensando a inclinação */
-        @keyframes rolarLento {
-            0% {
-                left: 0%;
-                /* Ajuste de ângulo para manter o equilíbrio visual na esquerda */
-                transform: rotate(-12deg);
-            }
-            100% {
-                left: calc(100% - 70px);
-                /* 2 voltas completas (720) + compensação (12) = 732deg */
-                transform: rotate(732deg);
-            }
-        }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Copo com Tampa</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="linha">
-        <div class="hexagono"></div>
+    <div class="container">
+        <div class="beaker">
+            <div class="cap"></div> <div class="liquid cyan anim-up"></div>
+        </div>
+
+        <div class="beaker">
+            <div class="cap"></div> <div class="liquid yellow anim-down"></div>
+        </div>
     </div>
 
 </body>
